@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+public/mockServiceWorker.js
+src/mocks/fixtures.json
+src/api/schema.d.ts
+tools

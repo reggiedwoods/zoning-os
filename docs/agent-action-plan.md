@@ -349,7 +349,7 @@ None. The work includes no refactor, and zoning-os has no consumers, APIs, data 
 | --- | --- | --- |
 | `e2e/package.json`, `e2e/package-lock.json`, `e2e/tsconfig.json`, `e2e/Dockerfile`, `e2e/playwright.config.ts` | Playwright with `BASE_URL` from the environment | Testing |
 | `e2e/tests/{ask-and-verify,insufficient-evidence,browse-library,admin-ingestion}.spec.ts` | UF-1 to UF-4 | Section 10 |
-| `e2e/fixtures/pdfs/` (a symlink is not allowed, so `scripts/make_test_pdfs.py` writes there too) | Synthetic corpus ingested for E2E runs | Section 10 |
+| `e2e/fixtures/pdfs/` | Synthetic corpus for E2E runs, written by `scripts/make_test_pdfs.py` and ingested by the `e2e` profile's `ingest` step | Section 10 |
 
 ### Files to delete
 

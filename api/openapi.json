@@ -15,6 +15,7 @@
           "question": {
             "maxLength": 1000,
             "minLength": 3,
+            "pattern": "^(?:[\\s\\S]*[^\\s\\x00-\\x1f\\x7f-\\x9f]){3}",
             "title": "Question",
             "type": "string"
           }
@@ -904,6 +905,7 @@
           "query": {
             "maxLength": 1000,
             "minLength": 3,
+            "pattern": "^(?:[\\s\\S]*[^\\s\\x00-\\x1f\\x7f-\\x9f]){3}",
             "title": "Query",
             "type": "string"
           }

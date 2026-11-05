@@ -103,6 +103,7 @@ def test_labelled_pages_are_one_section_each() -> None:
         ("Table 1004.5 please", "1004.5"),
         ("Explain section 39-16", "39-16"),
         ("Section 6-3A appeals", "6-3A"),
+        ("Appendix AQ104.1.1 ceilings", "AQ104.1.1"),
         ("ceiling height in 2021", None),
     ],
 )

@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import logging
 from dataclasses import dataclass, field
+from datetime import datetime
 from uuid import UUID, uuid7
 
 from sqlalchemy import delete, func, insert, select
@@ -32,6 +33,8 @@ class Prepared:
     embeddings: list[list[float]]
     empty_pages: list[int] = field(default_factory=list)
     skipped_nodes: list[str] = field(default_factory=list)
+    started_at: datetime = field(default_factory=utc_now)
+    force: bool = False
 
 
 def _parse(source: Source, data: bytes) -> tuple[list[PageText], list[str]]:
@@ -41,8 +44,14 @@ def _parse(source: Source, data: bytes) -> tuple[list[PageText], list[str]]:
     return extract_pages(data), []
 
 
-async def prepare(source: Source, data: bytes, embedder: Embedder) -> Prepared:
-    """Everything slow happens here, before any lock or transaction is taken."""
+async def prepare(
+    source: Source, data: bytes, embedder: Embedder, *, force: bool = False
+) -> Prepared:
+    """Everything slow happens here, before any lock or transaction is taken.
+
+    force re-ingests a file whose sha256 is already stored, for chunker changes.
+    """
+    started_at = utc_now()
     sha256 = sha256_of(data)
     pages, skipped = await asyncio.to_thread(_parse, source, data)
     chunks = chunk_pages(pages, CorpusId(source.corpus))
@@ -52,7 +61,9 @@ async def prepare(source: Source, data: bytes, embedder: Embedder) -> Prepared:
     empty = [
         page.page_number for page in pages if len(page.text.strip()) < MIN_PAGE_CHARS
     ]
-    return Prepared(source, sha256, pages, chunks, embeddings, empty, skipped)
+    return Prepared(
+        source, sha256, pages, chunks, embeddings, empty, skipped, started_at, force
+    )
 
 
 async def _insert_batches(
@@ -124,7 +135,10 @@ def sha256_of(data: bytes) -> str:
 
 
 async def record_skipped(
-    session_factory: async_sessionmaker[AsyncSession], source: Source, sha256: str
+    session_factory: async_sessionmaker[AsyncSession],
+    source: Source,
+    sha256: str,
+    started_at: datetime | None = None,
 ) -> bool:
     """Records a skipped run when this exact file is already ingested (BR-5).
 
@@ -141,6 +155,7 @@ async def record_skipped(
                 document_id=document_id,
                 source_key=source.source_key,
                 status=RunStatus.SKIPPED,
+                started_at=started_at or utc_now(),
                 finished_at=utc_now(),
             )
         )
@@ -159,6 +174,10 @@ async def store(
         await session.execute(
             select(func.pg_advisory_xact_lock(func.hashtext(source.source_key)))
         )
+        if prepared.force:
+            await session.execute(
+                delete(Document).where(Document.sha256 == prepared.sha256)
+            )
         existing = await session.scalar(
             select(Document.id).where(Document.sha256 == prepared.sha256)
         )
@@ -175,6 +194,7 @@ async def store(
                 empty_pages=prepared.empty_pages,
                 skipped_nodes=prepared.skipped_nodes,
                 passage_count=passages,
+                started_at=prepared.started_at,
                 finished_at=utc_now(),
             )
         )
@@ -185,7 +205,10 @@ async def store(
 
 
 async def record_failure(
-    session_factory: async_sessionmaker[AsyncSession], source: Source, error: Exception
+    session_factory: async_sessionmaker[AsyncSession],
+    source: Source,
+    error: Exception,
+    started_at: datetime | None = None,
 ) -> None:
     async with session_factory() as session, session.begin():
         session.add(
@@ -193,6 +216,7 @@ async def record_failure(
                 source_key=source.source_key,
                 status=RunStatus.FAILED,
                 error=type(error).__name__,
+                started_at=started_at or utc_now(),
                 finished_at=utc_now(),
             )
         )

@@ -12,8 +12,13 @@ from app.schemas.common import (
 )
 from app.schemas.passages import PassageHit
 
+# Validation counts characters after control characters are removed (BR-6). The
+# pattern states that rule in the contract: at least three visible characters.
+VISIBLE_TEXT = r"^(?:[\s\S]*[^\s\x00-\x1f\x7f-\x9f]){3}"
 QuestionText = Annotated[
-    str, BeforeValidator(clean_text), Field(min_length=3, max_length=1000)
+    str,
+    BeforeValidator(clean_text),
+    Field(min_length=3, max_length=1000, json_schema_extra={"pattern": VISIBLE_TEXT}),
 ]
 Corpora = Annotated[
     list[Annotated[CorpusId, Field(strict=False)]],

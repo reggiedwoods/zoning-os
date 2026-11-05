@@ -19,13 +19,14 @@ HEADING_PATTERNS: dict[CorpusId, tuple[re.Pattern[str], ...]] = {
     CorpusId.IBC_2021: (
         re.compile(_ICC_SECTION),
         re.compile(
-            r"^(?P<id>\d{3,4}(?:\.\d+)+)\s+(?P<title>[A-Z][^.]{1,80})\.(?:\s|$)"
+            r"^(?P<id>[A-Q]{0,2}\d{3,4}(?:\.\d+)+)\s+(?P<title>[A-Z][^.]{1,80})\.(?:\s|$)"
         ),
     ),
     CorpusId.IRC_2021: (
         re.compile(_ICC_SECTION),
         re.compile(
-            r"^(?P<id>[RNMPGE]\d{3,4}(?:\.\d+)*)\s+(?P<title>[A-Z][^.]{1,80})\.(?:\s|$)"
+            r"^(?P<id>(?:[RNMPGE]|A[A-Z]{1,2})\d{3,4}(?:\.\d+)*)\s+"
+            r"(?P<title>[A-Z][^.]{1,80})\.(?:\s|$)"
         ),
     ),
     CorpusId.MA_225CMR22: (
@@ -34,8 +35,9 @@ HEADING_PATTERNS: dict[CorpusId, tuple[re.Pattern[str], ...]] = {
     ),
     CorpusId.BOSTON_ZONING: (),
 }
+# Appendix sections such as AQ104.1 keep their letters.
 SECTION_TOKEN = re.compile(
-    r"\b([RNMPGE]?\d{3,4}(?:\.\d+)+|R\d{3}|\d{1,3}[A-Z]?-\d{1,3}[A-Z]?)\b"
+    r"\b((?:A[A-Z]{1,2}|[A-Q]|[RNMPGE])?\d{3,4}(?:\.\d+)+|R\d{3}|\d{1,3}[A-Z]?-\d{1,3}[A-Z]?)\b"
 )
 
 

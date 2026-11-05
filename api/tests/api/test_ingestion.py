@@ -8,7 +8,7 @@ import pytest_asyncio
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
-from app.ingest.__main__ import run
+from app.ingest.__main__ import Options, run
 from app.ingest.manifest import Source
 from app.models import Document, IngestionRun, Passage, RunStatus
 from app.rag.embedder import StubEmbedder
@@ -143,8 +143,10 @@ async def test_job_skips_unchanged_and_reports_failures(
         'edition = "e"\nfile = "irc.pdf"\nformat = "pdf"\n'
     )
     settings = make_settings()
-    assert await run(settings, manifest, tmp_path, None) == 0
-    assert await run(settings, manifest, tmp_path, None) == 0
+    options = Options(manifest, tmp_path)
+    assert await run(settings, options) == 0
+    assert await run(settings, options) == 0
+    assert await run(settings, Options(manifest, tmp_path, force=True)) == 0
     async with committed() as session:
         statuses = list(
             await session.scalars(
@@ -153,7 +155,14 @@ async def test_job_skips_unchanged_and_reports_failures(
                 .order_by(IngestionRun.started_at)
             )
         )
-    assert statuses == [RunStatus.SUCCEEDED, RunStatus.SKIPPED]
+    assert statuses == [RunStatus.SUCCEEDED, RunStatus.SKIPPED, RunStatus.SUCCEEDED]
     manifest.write_text(manifest.read_text().replace("irc.pdf", "bad.pdf"))
-    assert await run(settings, manifest, tmp_path, "irc-2021") == 1
-    assert await run(settings, manifest, tmp_path, "ibc-2021") == 0  # Filtered out.
+    assert await run(settings, Options(manifest, tmp_path, "irc-2021")) == 1
+    assert await run(settings, Options(manifest, tmp_path, "ibc-2021")) == 0
+    async with committed() as session:
+        runs = list(
+            await session.scalars(
+                select(IngestionRun).where(IngestionRun.source_key == KEY)
+            )
+        )
+    assert all(r.finished_at and r.finished_at >= r.started_at for r in runs)

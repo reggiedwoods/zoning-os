@@ -60,7 +60,7 @@ security-check:
 	$(API) sh -c 'test "$$(id -u)" != 0'
 	$(WEB) sh -c 'test "$$(id -u)" != 0'
 	! grep -rnE '^(import|from) requests|time\.sleep|\bSession\(' api/app --include='*.py'
-	curl -sfI http://localhost:4000/api/v1/health | grep -qi '^x-frame-options: DENY'
+	curl -sfI http://localhost:$${API_HOST_PORT:-4100}/api/v1/health | grep -qi '^x-frame-options: DENY'
 	test -z "$$(git ls-files data/source .env .secrets | grep -v '^.secrets/.keep$$')"
 
 # The committed contract and the generated TypeScript types must match the app.

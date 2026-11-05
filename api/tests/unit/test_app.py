@@ -22,7 +22,11 @@ class Echo(BaseModel):
 
 
 def _app(app_env: str = "local") -> FastAPI:
-    app = create_app(Settings(app_env=app_env, log_level="WARNING"))
+    app = create_app(
+        Settings(
+            app_env=app_env, log_level="WARNING", web_origin="http://localhost:3100"
+        )
+    )
 
     @app.get("/boom")
     async def boom() -> None:
@@ -99,7 +103,7 @@ async def test_cors_allows_only_web_origin(client: httpx.AsyncClient) -> None:
     allowed = await client.options(
         "/echo",
         headers={
-            "Origin": "http://localhost:3001",
+            "Origin": "http://localhost:3100",
             "Access-Control-Request-Method": "POST",
         },
     )
@@ -110,13 +114,13 @@ async def test_cors_allows_only_web_origin(client: httpx.AsyncClient) -> None:
             "Access-Control-Request-Method": "POST",
         },
     )
-    assert allowed.headers["access-control-allow-origin"] == "http://localhost:3001"
+    assert allowed.headers["access-control-allow-origin"] == "http://localhost:3100"
     assert "access-control-allow-origin" not in other.headers
 
 
 async def test_cors_headers_on_generic_500(client: httpx.AsyncClient) -> None:
-    response = await client.get("/boom", headers={"Origin": "http://localhost:3001"})
-    assert response.headers["access-control-allow-origin"] == "http://localhost:3001"
+    response = await client.get("/boom", headers={"Origin": "http://localhost:3100"})
+    assert response.headers["access-control-allow-origin"] == "http://localhost:3100"
 
 
 async def test_non_json_post_415(client: httpx.AsyncClient) -> None:

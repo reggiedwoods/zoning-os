@@ -27,6 +27,9 @@ from app.rag.embedder import Embedder
 from app.rag.fusion import CANDIDATES, RRF_K
 from app.rag.types import Retrieval, RetrievedPassage
 
+# Without strong semantic similarity, the top passage must hold most of the keywords.
+MIN_TERM_COVERAGE = 0.6
+
 
 def _keyword_query(query: str) -> Any:
     # plainto_tsquery normalizes and escapes the text. Its terms are ANDed; ORing them
@@ -152,6 +155,32 @@ class RetrievalService:
         ]
         top = rows[0] if rows else None
         has_evidence = top is not None and (
-            bool(top.lexical) or (top.similarity or 0.0) >= self._min_similarity
+            (top.similarity or 0.0) >= self._min_similarity
+            or await self._term_coverage(query, top.Passage.id) >= MIN_TERM_COVERAGE
         )
         return Retrieval(passages, has_evidence)
+
+    async def _term_coverage(self, query: str, passage_id: object) -> float:
+        """Share of the question's keywords that the passage contains.
+
+        One shared word, such as "capital" in "capitalized", isn't evidence.
+        """
+        lexemes = (
+            func.unnest(func.tsvector_to_array(func.to_tsvector("english", query)))
+            .table_valued("lexeme")
+            .render_derived(name="lexemes")
+        )
+        matched = func.count().filter(
+            Passage.tsv.op("@@")(
+                func.to_tsquery("simple", func.quote_literal(lexemes.c.lexeme))
+            )
+        )
+        row = (
+            await self._session.execute(
+                select(matched, func.count())
+                .select_from(Passage, lexemes)
+                .where(Passage.id == passage_id)
+            )
+        ).one()
+        found, total = row
+        return found / total if total else 0.0

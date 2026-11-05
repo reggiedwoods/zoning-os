@@ -24,7 +24,7 @@ class Settings(BaseSettings):
 
     app_env: str = "production"
     log_level: str = "INFO"
-    web_origin: str = "http://localhost:3001"
+    web_origin: str = "http://localhost:3100"
 
     postgres_host: str = "db"
     postgres_port: int = 5432
@@ -39,7 +39,8 @@ class Settings(BaseSettings):
     anthropic_timeout_seconds: float = 60.0
 
     embedder: Literal["fastembed", "stub"] = "fastembed"
-    min_vector_similarity: float = 0.8
+    # bge-small scores on-topic questions 0.74 and up, off-topic ones about 0.6.
+    min_vector_similarity: float = 0.65
 
     source_store: Literal["local", "gcs"] = "local"
     source_dir: str = "/data/source"

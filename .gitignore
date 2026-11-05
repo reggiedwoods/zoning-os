@@ -218,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# zoning-os
+.env
+.secrets/
+data/source/
+.sonar-reports/
+**/node_modules/
+web/coverage/
+web/dist/
+api/htmlcov/
+e2e/test-results/
+e2e/playwright-report/
+models/
+.agentic-pdlc/

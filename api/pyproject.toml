@@ -1,0 +1,102 @@
+[project]
+name = "zoning-os-api"
+version = "0.1.0"
+description = "Cited Q&A over the IBC, IRC, Massachusetts energy code and Boston zoning"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "alembic>=1.20,<2",
+    "anthropic>=1,<2",
+    "asyncpg>=0.32,<1",
+    "fastapi>=0.162,<1",
+    "fastembed>=0.7,<1",
+    "google-cloud-storage>=3,<4",
+    "pgvector>=0.4,<1",
+    "pydantic>=2.14,<3",
+    "pydantic-settings>=2.16,<3",
+    "pypdfium2>=4.30,<6",
+    "slowapi>=0.1.10,<1",
+    "sqlalchemy[asyncio]>=2.1,<3",
+    "uvicorn>=0.54,<1",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "factory-boy>=3.3",
+    "fpdf2>=2.8,<3",
+    "httpx>=0.28,<1",
+    "mypy>=2.4,<3.0",
+    "pip-audit>=2.9",
+    "pytest>=8",
+    "pytest-asyncio>=1.0",
+    "pytest-cov>=6",
+    "pytest-mock>=3.14",
+    "ruff>=0.17.3,<1.0",
+    "schemathesis>=4,<5",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+exclude = ["alembic"]
+
+[tool.ruff.lint]
+# The target rule set from codebase_rules.md (Python section).
+select = [
+    "E", "W", "F", "I", "UP", "RUF",  # errors, imports, modern syntax, Ruff's own rules
+    "B", "C4", "SIM", "RET", "PERF",  # likely bugs, simpler code, performance
+    "C90", "PLE", "PLW", "PLR0913",   # complexity, Pylint errors and warnings, argument count
+    "N", "ARG", "T20", "PTH",         # naming, unused arguments, no print, pathlib
+    "LOG", "G", "DTZ",                # logging and timezone mistakes
+    "S", "ASYNC", "FAST", "PT", "TRY",  # security, async, FastAPI, pytest style, exceptions
+]
+ignore = [
+    "E501",    # The formatter handles line length.
+    "TRY003",  # Short messages at the raise don't justify a custom exception class.
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # Tests may use assert and fixed dummy credentials.
+
+[tool.ruff.lint.pyupgrade]
+# Keep runtime typing, which Pydantic and FastAPI need.
+keep-runtime-typing = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["\\.venv", "alembic"]
+
+[[tool.mypy.overrides]]
+module = ["fastembed.*", "pypdfium2.*", "slowapi.*", "pgvector.*", "google.cloud.*", "fpdf.*", "schemathesis.*", "factory.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+# Per-tier thresholds are enforced with --cov-fail-under in the Makefile (unit 70, api 70).
+
+[tool.pytest.ini_options]
+markers = [
+    "unit: isolated tests with mocked dependencies, no database",
+    "api: HTTP-level integration tests against the test database",
+    "contract: provider contract tests against the OpenAPI schema",
+]
+addopts = "--strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"

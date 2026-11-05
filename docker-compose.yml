@@ -1,0 +1,115 @@
+name: zoning-os
+
+x-api: &api-image
+  build:
+    context: ./api
+    target: dev
+  image: zoning-os-api:dev
+  env_file: .env
+  environment:
+    PYTHONPATH: /app
+
+services:
+  db:
+    # pgvector/pgvector:pg17
+    image: pgvector/pgvector:pg17@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8
+    env_file: .env
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-5434}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Waits for the test database too, proving the init script has finished.
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d zoning_os_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *api-image
+    command: ["sh", "-c", "alembic upgrade head && python -m app.seed"]
+    volumes:
+      - ./api:/app
+      - /app/.venv
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *api-image
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./api:/app
+      - /app/.venv # Hides any host venv from tools inside the container.
+      - ./data:/data:ro
+      - ./web/src/mocks:/web-mocks
+      - ./scripts:/scripts:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://localhost:4000/api/v1/health', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  web:
+    build:
+      context: ./web
+      target: dev
+    image: zoning-os-web:dev
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      API_PROXY_TARGET: http://api:4000
+    volumes:
+      - ./web:/app
+      - /app/node_modules
+      - ./api/openapi.json:/api/openapi.json:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:3001/').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  ingest:
+    <<: *api-image
+    profiles: [ingest]
+    command: ["python", "-m", "app.ingest"]
+    volumes:
+      - ./api:/app
+      - /app/.venv
+      - ./data:/data:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  e2e:
+    profiles: [e2e]
+    build: ./e2e
+    environment:
+      BASE_URL: http://web:3001
+    volumes:
+      - ./e2e:/app
+      - /app/node_modules
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  db-data:

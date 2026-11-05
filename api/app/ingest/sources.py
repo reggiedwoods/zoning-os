@@ -28,7 +28,8 @@ class GcsSourceStore:
         from google.cloud import storage
 
         client = (
-            storage.Client(project="local", credentials=AnonymousCredentials())
+            # google-auth ships no type hints for AnonymousCredentials.
+            storage.Client(project="local", credentials=AnonymousCredentials())  # type: ignore[no-untyped-call]
             if emulator_host
             else storage.Client()
         )

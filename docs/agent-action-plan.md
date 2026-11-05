@@ -8,7 +8,7 @@
 | **Branch ID** | a1c4e7 |
 | **Run ID** | aap-a1c4e7-20261104T220831EST |
 | **Prepared** | 2026-11-04T22:08:31-05:00 EST |
-| **Revised** | 2026-11-04T22:31:47-05:00 EST, applying the user's review: unit gates at 70%, pgvector confirmed, ICC excerpts approved, LangGraph, LangChain and in-app web search as future milestones in the spec, Boston zoning from the Municode CSV export, the Medford PDF excluded, and the IRC text layer checked |
+| **Revised** | 2026-11-04T22:31:47-05:00 EST, applying the user's review: unit gates at 70%, pgvector confirmed, ICC excerpts approved, LangGraph, LangChain and in-app web search as future milestones in the spec, Boston zoning from the Municode CSV export, the Medford PDF excluded, and the IRC text layer checked. Revised again at 2026-11-04T22:37:41-05:00 EST: the user accepted the CSV for now despite the Municode terms (DEC-16) |
 
 ## Contents
 
@@ -80,7 +80,7 @@
 | Template check | The AAP review documentation page, read in Chrome on 2026-11-04 | Live page | Its eight sections match the bundled template's sections 1 to 8 in name and order, so the bundled template was used unchanged. |
 | Source PDFs | `~/Downloads` | Checked 2026-11-04 | Page counts and sha256 values were measured on the host. The text layer was checked with `pypdfium2` 4.30.0 on every page: the IRC has 1,109 pages with 4,143,401 characters and 1 page under 20 characters (the cover), and the IBC has 833 pages with 3,799,063 characters and 1 such page (the cover). IRC §R305.1 "Minimum height" is on PDF page 100. Both 225 CMR 22 (21 pages) and the BOA rules PDF (11 pages) have text on every page. |
 | Boston zoning export | `~/Downloads/BostonMARedevelopmentAuthorityEXPORT20261008.csv` | sha256 `0d02f562eb0e6147582b39d6bc91614eb5126c093cd77b2a2b87f7f112c9a47f`, 688,956 bytes | Columns `Url, NodeId, Title, Subtitle, Content`, UTF-8 with BOM, 367 rows, 623,637 content characters. It covers Articles 1 to 39 only, without 10 or 35. Of the rows, 38 are empty and 6 read "Content is too large for cell.": SUPPLEMENT HISTORY TABLE, Section 2-1, TABLE A, OTHER INSTITUTIONAL USES, ACCESSORY USES and TABLE B. A `.xlsx` with the same name is in Downloads and isn't used. |
-| Municode terms | `library.municode.com/robots.txt` and the CivicPlus Terms of Use, read in Chrome on 2026-11-04 | TOU last revised 2026-03-20 | robots.txt sets `Content-Signal: search=yes,ai-train=no,use=reference` for all agents. TOU §8 restricts using Authority Data obtained from the site "whether obtained from the Site, any Solution, any API, any export" for retrieval augmentation without written consent (OQ-6). |
+| Municode terms | `library.municode.com/robots.txt` and the CivicPlus Terms of Use, read in Chrome on 2026-11-04 | TOU last revised 2026-03-20 | robots.txt sets `Content-Signal: search=yes,ai-train=no,use=reference` for all agents. TOU §8 restricts using Authority Data obtained from the site "whether obtained from the Site, any Solution, any API, any export" for retrieval augmentation without written consent. The user accepted using the export for now (DEC-16). |
 
 ### Current state
 
@@ -611,7 +611,7 @@ Note: the user's unit and API gates are 70% (SI-40), but Sonar's 80% on new code
 | A09 Logging | Question text or keys in logs | JSON logs with a request id. Questions logged only at DEBUG. The IP only on 401 and 429. | `test_question_not_logged_at_info`, `test_ip_logged_only_on_401_429` |
 | A10 Exceptional conditions | Anthropic outages | NR-4 mapping, generic 500 with a request id | `test_anthropic_errors_map_to_status`, `test_unexpected_error_returns_generic_500_with_request_id` |
 | Untrusted CSV | Oversized fields, formula prefixes, bad encoding in the export | `csv.field_size_limit`, UTF-8 only, sha256 pinned in the manifest, content stored and rendered as plain text | `test_csv_export_rejects_bad_header`, `test_csv_content_kept_as_text` |
-| Source terms | Municode TOU §8 restricts retrieval-augmented use of exported Authority Data without written consent | The user decides (OQ-6). The export is never committed, and the README and spec record its origin. | Review |
+| Source terms | Municode TOU §8 restricts retrieval-augmented use of exported Authority Data without written consent | Accepted by the user for now (DEC-16). The export is never committed, and the README and spec record its origin. | Review |
 | Data sent to a third party | Passages sent to Anthropic | Only retrieved passages and the question are sent, documented in `SECURITY.md` and the README | Review |
 | Copyright | ICC text in fixtures | At most 400 characters and 5 per corpus (SI-25), PDFs never committed | `test_export_fixtures_limits` |
 
@@ -677,6 +677,7 @@ Commit after each step, pushing to `claude/code-rag-mvp-a1c4e7`.
 | DEC-12 | Boston zoning from the CSV export, with the fetcher removed | Fetch from Municode, get PDFs from the City, request consent from CivicPlus, defer | User, 2026-11-04 (SI-44) | The user supplied the export. Municode needs JavaScript, and its terms restrict automated access, so nothing is fetched. |
 | DEC-13 | Exclude the Medford ZBA rules PDF | Exclude, separate `medford-zba` corpus | User, 2026-11-04 (SI-45) | It isn't Boston law |
 | DEC-14 | `ma-225cmr22` label is "MA Residential Stretch and Specialized Energy Code, 225 CMR 22 amendments (2023)" | Prompt wording without "Stretch", the PDF title | Plan. It conflicts with SI-5's "rather than 'Stretch Code'". | SI-5 rested on the prompt's guess that the file wasn't the Stretch Code. The PDF's own title shows that it is. The label still says "225 CMR 22 amendments", and the corpus does not include the base 2021 IECC. To restore SI-5 exactly, use "MA Energy Code, 225 CMR 22 amendments". |
+| DEC-16 | Use the Municode CSV export despite CivicPlus TOU §8 | Use it now, get consent first, source the text from the City | User, 2026-11-04 ("use the csv it is fine for now") | User direction. Revisit before any wider rollout, and replace it with City-sourced text if consent isn't obtained. |
 | DEC-15 | LangGraph, LangChain and in-app web search as documented future milestones only | Build now, document only | User, 2026-11-04 (SI-42, SI-47) | The spec lists FM-1 to FM-5: FM-1 a LangGraph state graph that wraps `RetrievalService` and the `Generator` protocol as nodes, FM-2 a per-corpus router agent, FM-3 a citation-verifier agent re-checking BR-1 and BR-3, FM-4 multi-turn chat with conversation memory, and FM-5 web search inside the app (SI-47). FM-5 would use the Anthropic server-side web search tool, limited by `allowed_domains` to official sources such as `mass.gov` and `boston.gov`. Web results would be labelled and cited apart from the indexed codes, and BR-1 would be extended so a web citation can never stand in for a code citation. Sites whose terms forbid this use, such as Municode under DEC-12, would be excluded. Each names the seam it plugs into and the tests it would need, and all keep BR-1 to BR-10. |
 
 ### Open questions
@@ -685,7 +686,6 @@ Commit after each step, pushing to `claude/code-rag-mvp-a1c4e7`.
 | --- | --- | --- | --- |
 | OQ-2 | Postgres 17, as the prompt says, departs from Atlas's "held back" Postgres 16 rule (CR-16). Confirm 17? | Postgres 17. The hold's reason (existing data) doesn't apply to a new repo, and Cloud SQL supports 17. | 3, 5, 8 |
 | OQ-4 | The CSV covers Articles 1 to 39 only (no 10, 35 or 40 onward, which includes the neighborhood districts and Article 80), and 6 rows are truncated, including Section 2-1 and Tables A and B. Will you provide a fuller export, or the truncated sections from the `.xlsx` or another source? | Ingest what the CSV has, and record the gaps in the spec and on the admin screen | 2, 4, 6, 13 |
-| OQ-6 | CivicPlus TOU §8 restricts using Authority Data obtained through Municode, including exports, for retrieval augmentation without CivicPlus's written consent. Do you have that consent, or a licence through the City? | Proceed as directed (DEC-12), keep the export out of git, and record the restriction in `SECURITY.md` and the spec | 2, 9, 13 |
 
 ## 13. Risks
 
@@ -694,7 +694,7 @@ Commit after each step, pushing to `claude/code-rag-mvp-a1c4e7`.
 | The IRC or IBC is partly scanned, with no text layer | Low, because every page except each cover was checked on 2026-11-04 | High: answers miss sections | `empty_pages` reported on the admin screen. OCR becomes a follow-up. |
 | Section regexes miss headings in the PDF layout | Medium | Medium: wrong `section_id` | Parametrized chunker tests on synthetic PDFs, plus a manual spot check of 10 sections per corpus recorded in the spec |
 | The Boston export is incomplete: Articles 1 to 39 only, plus 6 truncated rows | Certain | Medium: neighborhood-district and Article 80 questions return `insufficient_evidence` | OQ-4, skipped-node reporting, and the gaps documented in the README and spec |
-| Using the Municode export breaches the CivicPlus terms | Medium | High: legal and contractual exposure | OQ-6. Keep the export out of git, and replace it with City-sourced text if consent isn't available. |
+| Using the Municode export breaches the CivicPlus terms | Medium | High: legal and contractual exposure | Accepted by the user for now (DEC-16). Keep the export out of git, and replace it with City-sourced text if consent isn't available. |
 | Anthropic SDK citation field names differ from expectations | Medium | Medium | SI-10, mypy strict against the SDK types |
 | Ingest time exceeds 30 minutes on CPU | Medium | Low | Batch size 64. Measure and record it. The prompt's target is a goal, measured rather than gated. |
 | Sonar's 80% combined coverage is not reached | Medium | Medium: blocks the PR | Unit and API tiers together. Track the coverage summary from S5 onward. |
@@ -714,7 +714,7 @@ Commit after each step, pushing to `claude/code-rag-mvp-a1c4e7`.
 8. AC-8: `git ls-files data/source .env .secrets` prints nothing, and no file under 1 MB in the repo contains more than 400 characters of IBC or IRC text outside `web/src/mocks/fixtures.json`.
 9. AC-9: every directive SI-1 to SI-47 in section 7 has its proof passing or recorded, and each superseded directive names what replaced it.
 10. AC-10: both Ruff levels report 0 findings on all Python files, which is `make lint` with the target set equal to the configuration.
-11. AC-11: every custom rule in section 8 is met as its status says. OQ-2, OQ-4 and OQ-6 are answered, or their assumptions are accepted in the PR review.
+11. AC-11: every custom rule in section 8 is met as its status says. OQ-2 and OQ-4 are answered, or their assumptions are accepted in the PR review.
 12. AC-12: the mutation check results for BR-1, BR-5, BR-9 and BR-10 are recorded in `docs/technical-specification.md`.
 13. AC-13: `README.md`, `codebase_rules.md`, `SECURITY.md` and `docs/technical-specification.md` exist with the required sections. The spec records the measured ingestion time and `/search` p95, the Boston export's gaps, and Future milestones FM-1 to FM-5.
 15. AC-15: `GET /api/v1/corpora` lists no document from `ZONING BOA RULES REGS Amended.pdf`. A Boston citation's link opens its `library.municode.com` node URL.

@@ -1,7 +1,10 @@
+import time
+
 import pytest
 
 from app.corpora import CorpusId
 from app.rag.chunker import (
+    HEADING_PATTERNS,
     OVERLAP_WORDS,
     TARGET_WORDS,
     PageText,
@@ -36,6 +39,13 @@ pytestmark = pytest.mark.unit
             "R402.1",
             "General requirements",
         ),
+        (
+            CorpusId.MA_225CMR22,
+            "22.01: Purpose and Scope",
+            "22.01",
+            "Purpose and Scope",
+        ),
+        (CorpusId.MA_225CMR22, "22.02 Definitions", "22.02", "Definitions"),
     ],
 )
 def test_chunker_splits_on_section_headings(
@@ -45,6 +55,14 @@ def test_chunker_splits_on_section_headings(
     assert [chunk.section_id for chunk in chunks] == [None, section_id]
     assert chunks[1].heading == heading
     assert chunks[0].heading == "Front matter"
+
+
+def test_cmr_heading_pattern_is_linear_on_long_whitespace() -> None:
+    # Overlapping \s* and \s+ once made a failed match quadratic in the spaces.
+    line = "22.01" + " " * 50_000 + "x"
+    started = time.perf_counter()
+    assert not any(p.match(line) for p in HEADING_PATTERNS[CorpusId.MA_225CMR22])
+    assert time.perf_counter() - started < 0.1
 
 
 def test_running_headers_removed() -> None:

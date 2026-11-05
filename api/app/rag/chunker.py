@@ -31,7 +31,7 @@ HEADING_PATTERNS: dict[CorpusId, tuple[re.Pattern[str], ...]] = {
     ),
     CorpusId.MA_225CMR22: (
         re.compile(r"^(?P<id>R\d{3}(?:\.\d+)*)\s+(?P<title>[A-Z][^.]{1,80})\.(?:\s|$)"),
-        re.compile(r"^(?P<id>22\.\d{2})\s*:?\s+(?P<title>[A-Z][^.]{1,80})"),
+        re.compile(r"^(?P<id>22\.\d{2})(?:\s*:)?\s+(?P<title>[A-Z][^.]{1,80})"),
     ),
     CorpusId.BOSTON_ZONING: (),
 }

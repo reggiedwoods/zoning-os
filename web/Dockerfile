@@ -26,5 +26,5 @@ COPY --from=build /tmp/default.conf.template /etc/nginx/templates/default.conf.t
 COPY --from=build /app/dist /usr/share/nginx/html
 # The filesystem is read-only on Cloud Run-style containers, so rendered config and
 # temp files live in /tmp.
-ENV NGINX_ENVSUBST_OUTPUT_DIR=/tmp/conf.d PORT=8080 API_URL=http://api:8080
+ENV NGINX_ENVSUBST_OUTPUT_DIR=/tmp PORT=8080 API_URL=http://api:8080
 EXPOSE 8080

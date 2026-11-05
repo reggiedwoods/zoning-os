@@ -1,0 +1,25 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: zoning-os-ingest
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/cloudsql-instances: ${PROJECT_ID}:${REGION}:zoning-os
+    spec:
+      template:
+        spec:
+          maxRetries: 1
+          timeoutSeconds: 3600
+          containers:
+            - image: ${REGION}-docker.pkg.dev/${PROJECT_ID}/zoning-os/api:${IMAGE_TAG}
+              command: ["python", "-m", "app.ingest"]
+              resources:
+                limits: { cpu: "2", memory: 2Gi }
+              env:
+                - { name: APP_ENV, value: cloudrun-local }
+                - { name: SOURCE_STORE, value: gcs }
+                - { name: SOURCE_BUCKET, value: zoning-os-sources }
+                - { name: MANIFEST_PATH, value: /config/sources.toml }
+                - { name: POSTGRES_HOST, value: /cloudsql/${PROJECT_ID}:${REGION}:zoning-os }

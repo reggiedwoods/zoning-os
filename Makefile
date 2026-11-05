@@ -10,6 +10,7 @@ WEB := $(COMPOSE) exec -T web
 
 env:
 	@test -f .env || cp .env.example .env
+	@mkdir -p .secrets && touch .secrets/anthropic_api_key
 
 up: env
 	$(COMPOSE) up --build --renew-anon-volumes
@@ -96,15 +97,15 @@ cloudrun-up: env
 	$(CLOUDRUN) up --build -d --wait api web
 
 cloudrun-ingest:
-	$(CLOUDRUN) run --rm ingest
+	$(CLOUDRUN) --profile jobs run --rm ingest
 
 cloudrun-down:
-	$(CLOUDRUN) --profile e2e down -v
+	$(CLOUDRUN) --profile jobs --profile e2e down -v
 
 test-e2e-cloudrun: env
 	$(CLOUDRUN) up --build -d --wait api web
-	$(CLOUDRUN) run --rm ingest-fixtures
-	$(CLOUDRUN) --profile e2e run --rm --build e2e; status=$$?; $(CLOUDRUN) --profile e2e down -v; exit $$status
+	$(CLOUDRUN) --profile jobs run --rm ingest-fixtures
+	$(CLOUDRUN) --profile e2e run --rm --build e2e; status=$$?; $(CLOUDRUN) --profile jobs --profile e2e down -v; exit $$status
 
 # Local SonarQube at http://localhost:9000. Needs the app stack running and SONAR_TOKEN.
 sonar:

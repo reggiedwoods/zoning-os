@@ -23,10 +23,16 @@ class LocalSourceStore:
 class GcsSourceStore:
     """Reads gs://<bucket>/<name>. STORAGE_EMULATOR_HOST points it at fake-gcs-server."""
 
-    def __init__(self, bucket: str) -> None:
-        from google.cloud import storage  # Only the cloudrun stack needs it.
+    def __init__(self, bucket: str, emulator_host: str | None = None) -> None:
+        from google.auth.credentials import AnonymousCredentials  # Cloudrun stack only.
+        from google.cloud import storage
 
-        self._bucket = storage.Client().bucket(bucket)
+        client = (
+            storage.Client(project="local", credentials=AnonymousCredentials())
+            if emulator_host
+            else storage.Client()
+        )
+        self._bucket = client.bucket(bucket)
 
     async def read(self, name: str) -> bytes:
         blob = self._bucket.blob(name)
@@ -37,5 +43,5 @@ def build_source_store(
     settings: Settings, source_dir: Path | None = None
 ) -> SourceStore:
     if settings.source_store == "gcs":
-        return GcsSourceStore(settings.source_bucket)
+        return GcsSourceStore(settings.source_bucket, settings.storage_emulator_host)
     return LocalSourceStore(source_dir or Path(settings.source_dir))

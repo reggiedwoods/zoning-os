@@ -1,0 +1,161 @@
+# A local stand-in for Google Cloud Run: production images listening on $PORT,
+# read-only filesystems, resource limits, a mounted secret, one-off jobs and a
+# Cloud Storage emulator. Nothing here deploys anywhere. See deploy/cloudrun/.
+name: zoning-os-cloudrun
+
+x-runtime-api: &runtime-api
+  build:
+    context: ./api
+    target: runtime
+  image: zoning-os-api:runtime
+  read_only: true
+  tmpfs: [/tmp]
+  user: app
+  environment: &api-env
+    APP_ENV: cloudrun-local
+    LOG_LEVEL: INFO
+    POSTGRES_HOST: db
+    POSTGRES_PORT: "5432"
+    POSTGRES_USER: zoning_os
+    POSTGRES_PASSWORD: change-me-local-only
+    POSTGRES_DB: zoning_os
+    WEB_ORIGIN: http://localhost:8081
+  secrets: [anthropic_api_key]
+
+services:
+  db:
+    # Stands in for Cloud SQL for PostgreSQL with pgvector.
+    # pgvector/pgvector:pg17
+    image: pgvector/pgvector:pg17@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8
+    environment:
+      POSTGRES_USER: zoning_os
+      POSTGRES_PASSWORD: change-me-local-only
+      POSTGRES_DB: zoning_os
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zoning_os -d zoning_os"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  gcs:
+    # Stands in for Cloud Storage. Each folder under /data becomes a bucket.
+    # fsouza/fake-gcs-server:latest
+    image: fsouza/fake-gcs-server@sha256:797ce226d62f947c009dc40246b30cfb456b8473d8241407f9d6f2c04e4d69ef
+    command: ["-scheme", "http", "-port", "4443", "-backend", "memory", "-public-host", "gcs:4443"]
+    volumes:
+      - ./data/source:/data/zoning-os-sources:ro
+      - ./api/tests/fixtures/pdfs:/data/zoning-os-fixtures:ro
+
+  migrate:
+    # A Cloud Run Job: runs once, then exits.
+    <<: *runtime-api
+    command: ["sh", "-c", "alembic upgrade head && python -m app.seed"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *runtime-api
+    environment:
+      <<: *api-env
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 2g
+    cpus: 1.0
+    stop_grace_period: 10s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      # The Cloud Run startup probe.
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://localhost:8080/api/v1/health', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  web:
+    build:
+      context: ./web
+      target: runtime
+    image: zoning-os-web:runtime
+    read_only: true
+    tmpfs: [/tmp]
+    environment:
+      PORT: "8080"
+      API_URL: http://api:8080
+    ports:
+      - "127.0.0.1:8081:8080"
+    mem_limit: 256m
+    cpus: 0.5
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  ingest:
+    # A Cloud Run Job reading the source files from Cloud Storage.
+    <<: *runtime-api
+    profiles: [jobs]
+    environment: &ingest-env
+      <<: *api-env
+      SOURCE_STORE: gcs
+      SOURCE_BUCKET: zoning-os-sources
+      STORAGE_EMULATOR_HOST: http://gcs:4443
+      MANIFEST_PATH: /config/sources.toml
+    command: ["python", "-m", "app.ingest"]
+    restart: "no"
+    mem_limit: 2g
+    volumes:
+      - ./data/sources.toml:/config/sources.toml:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      gcs:
+        condition: service_started
+
+  ingest-fixtures:
+    <<: *runtime-api
+    profiles: [jobs]
+    environment:
+      <<: *ingest-env
+      SOURCE_BUCKET: zoning-os-fixtures
+    command: ["python", "-m", "app.ingest"]
+    restart: "no"
+    volumes:
+      - ./api/tests/fixtures/sources.toml:/config/sources.toml:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      gcs:
+        condition: service_started
+
+  e2e:
+    profiles: [e2e]
+    build: ./e2e
+    environment:
+      BASE_URL: http://web:8080
+    depends_on:
+      web:
+        condition: service_healthy
+
+secrets:
+  # Stands in for Secret Manager. make env creates the file empty; put a key in it
+  # to use Claude, or leave it empty for the offline generator.
+  anthropic_api_key:
+    file: ./.secrets/anthropic_api_key
+
+volumes:
+  db-data:

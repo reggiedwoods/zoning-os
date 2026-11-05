@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     source_store: Literal["local", "gcs"] = "local"
     source_dir: str = "/data/source"
     source_bucket: str = "zoning-os-sources"
+    storage_emulator_host: str | None = None
     manifest_path: str = "/data/sources.toml"
 
     @property

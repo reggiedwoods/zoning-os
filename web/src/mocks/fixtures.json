@@ -1,10 +1,10 @@
 {
   "passages": [
     {
-      "id": "01a1aa02-6684-7760-8bf9-c5147a6fcbc4",
+      "id": "01a1ac22-4dba-74fd-8963-1997f63cc116",
       "corpus": "irc-2021",
       "corpus_label": "IRC 2021",
-      "document_id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
       "document_title": "2021 International Residential Code",
       "section_id": "R305.1",
       "heading": "Minimum height",
@@ -13,58 +13,28 @@
       "text": "R305.1 Minimum height. Habitable space, hallways and portions of basements containing these spaces shall have a ceiling height of not less than 7 feet (2134 mm). Bathrooms, toilet rooms and laundry rooms shall have a ceiling height of not less than 6 feet 8 inches (2032 mm). Exceptions: 1. For rooms with sloped ceilings, the required floor area of the room shall have a ceiling height of not less…",
       "source_url": null,
       "citation_label": "IRC 2021 §R305.1, p. 100",
-      "score": 0.03278688524590164
+      "score": 0.03252247488101534
     },
     {
-      "id": "01a1aa02-66dd-7189-98ce-905220793587",
+      "id": "01a1ac22-4e74-76f5-884c-91b7f96a7826",
       "corpus": "irc-2021",
       "corpus_label": "IRC 2021",
-      "document_id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
       "document_title": "2021 International Residential Code",
-      "section_id": "E4304.5",
-      "heading": "Installation of conductors and cables",
+      "section_id": "AQ103.1",
+      "heading": "Minimum ceiling height",
       "page_start": 1020,
       "page_end": 1020,
-      "text": "of not less than 6 feet 8 inches (2032 mm). Bathrooms, toilet rooms and kitchens shall have a ceiling height of not less than 6 feet 4 inches (1930 mm). Obstructions including, but not limited to, beams, girders, ducts and lighting, shall not extend below these minimum ceiling heights. Exception: Ceiling heights in lofts are permitted to be less than 6 feet 8 inches (2032 mm). SECTION AQ104 LOFTS…",
+      "text": "AQ103.1 Minimum ceiling height. Habitable space and hallways in tiny houses shall have a ceiling height of not less than 6 feet 8 inches (2032 mm). Bathrooms, toilet rooms and kitchens shall have a ceiling height of not less than 6 feet 4 inches (1930 mm). Obstructions including, but not limited to, beams, girders, ducts and lighting, shall not extend below these minimum ceiling heights. Exceptio…",
       "source_url": null,
-      "citation_label": "IRC 2021 §E4304.5, p. 1020",
-      "score": 0.0315136476426799
+      "citation_label": "IRC 2021 §AQ103.1, p. 1020",
+      "score": 0.03252247488101534
     },
     {
-      "id": "01a1aa02-66dd-7189-98ce-90513f409747",
+      "id": "01a1ac22-4db9-7301-87d4-13e26aa8e641",
       "corpus": "irc-2021",
       "corpus_label": "IRC 2021",
-      "document_id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
-      "document_title": "2021 International Residential Code",
-      "section_id": "E4304.5",
-      "heading": "Installation of conductors and cables",
-      "page_start": 1020,
-      "page_end": 1020,
-      "text": "or less. Attention is specifically paid to features such as compact stairs, including stair handrails and headroom, ladders, reduced ceiling heights in lofts and guard and emergency escape and rescue opening requirements at lofts. SECTION AQ101 GENERAL AQ101.1 Scope. This appendix shall be applicable to tiny houses used as single dwelling units. Tiny houses shall comply with this code except as o…",
-      "source_url": null,
-      "citation_label": "IRC 2021 §E4304.5, p. 1020",
-      "score": 0.030798389007344232
-    },
-    {
-      "id": "01a1aa02-6684-7760-8bf9-c5131f1ac440",
-      "corpus": "irc-2021",
-      "corpus_label": "IRC 2021",
-      "document_id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
-      "document_title": "2021 International Residential Code",
-      "section_id": "R304.3",
-      "heading": "Height effect on room area",
-      "page_start": 100,
-      "page_end": 100,
-      "text": "R304.3 Height effect on room area. Portions of a room with a sloping ceiling measuring less than 5 feet (1524 mm) or a furred ceiling measuring less than 7 feet (2134 mm) from the finished floor to the finished ceiling shall not be considered as contributing to the minimum required habit\u0002able area for that room. SECTION R305 CEILING HEIGHT",
-      "source_url": null,
-      "citation_label": "IRC 2021 §R304.3, p. 100",
-      "score": 0.03007688828584351
-    },
-    {
-      "id": "01a1aa02-6684-7760-8bf9-c504b1e0e899",
-      "corpus": "irc-2021",
-      "corpus_label": "IRC 2021",
-      "document_id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
       "document_title": "2021 International Residential Code",
       "section_id": "R303.1",
       "heading": "Habitable rooms",
@@ -73,13 +43,43 @@
       "text": "R303.1 Habitable rooms. Habitable rooms shall have an aggregate glazing area of not less than 8 percent of the floor area of such rooms. Natural ventilation shall be through windows, skylights, doors, louvers or other approved open\u0002ings to the outdoor air. Such openings shall be provided with ready access or shall otherwise be readily controllable by the building occupants. The openable area to t…",
       "source_url": null,
       "citation_label": "IRC 2021 §R303.1, p. 98",
-      "score": 0.02964426877470356
+      "score": 0.02946912242686891
     },
     {
-      "id": "01a1a9f1-b495-7052-976f-7d860f2d6b7e",
+      "id": "01a1ac22-4e6b-77be-89a2-c742b7b0af3a",
+      "corpus": "irc-2021",
+      "corpus_label": "IRC 2021",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
+      "document_title": "2021 International Residential Code",
+      "section_id": "AJ110.4",
+      "heading": "Ceiling height",
+      "page_start": 982,
+      "page_end": 982,
+      "text": "AJ110.4 Ceiling height. Habitable spaces created in exist\u0002ing basements shall have ceiling heights of not less than 6 feet, 8 inches (2032 mm), except that the ceiling height at obstructions shall be not less than 6 feet 4 inches (1930 mm) from the basement floor. Existing finished ceiling heights in nonhabitable spaces in basements shall not be reduced. SECTION AJ111 REFERENCED STANDARDS",
+      "source_url": null,
+      "citation_label": "IRC 2021 §AJ110.4, p. 982",
+      "score": 0.029386529386529386
+    },
+    {
+      "id": "01a1ac22-4dba-74fd-8963-1996590aa15f",
+      "corpus": "irc-2021",
+      "corpus_label": "IRC 2021",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
+      "document_title": "2021 International Residential Code",
+      "section_id": "R304.3",
+      "heading": "Height effect on room area",
+      "page_start": 100,
+      "page_end": 100,
+      "text": "R304.3 Height effect on room area. Portions of a room with a sloping ceiling measuring less than 5 feet (1524 mm) or a furred ceiling measuring less than 7 feet (2134 mm) from the finished floor to the finished ceiling shall not be considered as contributing to the minimum required habit\u0002able area for that room. SECTION R305 CEILING HEIGHT",
+      "source_url": null,
+      "citation_label": "IRC 2021 §R304.3, p. 100",
+      "score": 0.02919863597612958
+    },
+    {
+      "id": "01a1ac0f-1357-749f-af1e-1a77faf3c4c3",
       "corpus": "ibc-2021",
       "corpus_label": "IBC 2021",
-      "document_id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
       "document_title": "2021 International Building Code",
       "section_id": "1004.6",
       "heading": "Fixed seating",
@@ -91,10 +91,10 @@
       "score": 0.03252247488101534
     },
     {
-      "id": "01a1a9f1-b495-7052-976f-7d840db1f98e",
+      "id": "01a1ac0f-1357-749f-af1e-1a75c3717f02",
       "corpus": "ibc-2021",
       "corpus_label": "IBC 2021",
-      "document_id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
       "document_title": "2021 International Building Code",
       "section_id": "1004.5",
       "heading": "Areas without fixed seating",
@@ -106,40 +106,10 @@
       "score": 0.031544957774465976
     },
     {
-      "id": "01a1a9f1-b49b-70ba-8644-a24c6bd7f894",
+      "id": "01a1ac0f-135a-73ad-bd48-a474b5c075f9",
       "corpus": "ibc-2021",
       "corpus_label": "IBC 2021",
-      "document_id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
-      "document_title": "2021 International Building Code",
-      "section_id": "1111.4.8.1",
-      "heading": "Load and unload areas",
-      "page_start": 371,
-      "page_end": 371,
-      "text": "1111.4.8.1 Load and unload areas. Load and unload areas serving amusement rides shall be accessible and be on an accessible route. Where load and unload areas have more than one loading or unloading posi\u0002tion, at least one loading and unloading position shall be on an accessible route. 1111.4.8.2 Wheelchair spaces, ride seats designed for transfer and transfer devices. Where amusement rides are i…",
-      "source_url": null,
-      "citation_label": "IBC 2021 §1111.4.8.1, p. 371",
-      "score": 0.021904761904761906
-    },
-    {
-      "id": "01a1a9f1-b495-7052-976f-7d873da1f509",
-      "corpus": "ibc-2021",
-      "corpus_label": "IBC 2021",
-      "document_id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
-      "document_title": "2021 International Building Code",
-      "section_id": "1004.6",
-      "heading": "Fixed seating",
-      "page_start": 306,
-      "page_end": 307,
-      "text": "15 gross Assembly Gaming floors (keno, slots, etc.) 11 gross Exhibit gallery and museum 30 net Assembly with fixed seats See Section 1004.6 Assembly without fixed seats Concentrated (chairs only—not fixed) 7 net Standing space 5 net Unconcentrated (tables and chairs) 15 net Bowling centers, allow 5 persons for each lane including 15 feet of runway, and for additional areas 7 net Business areas 15…",
-      "source_url": null,
-      "citation_label": "IBC 2021 §1004.6, pp. 306-307",
-      "score": 0.016129032258064516
-    },
-    {
-      "id": "01a1a9f1-b499-70cc-a2c4-b0d3050da407",
-      "corpus": "ibc-2021",
-      "corpus_label": "IBC 2021",
-      "document_id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
       "document_title": "2021 International Building Code",
       "section_id": "1030.15",
       "heading": "Seat stability",
@@ -148,13 +118,43 @@
       "text": "1030.15 Seat stability. In a building, room or space used for assembly purposes, the seats shall be securely fastened to the floor. Exceptions: 1. In a building, room or space used for assembly purposes or portions thereof without ramped or tiered floors for seating and with 200 or fewer seats, the seats shall not be required to be fastened to the floor. 2. In a building, room or space used for a…",
       "source_url": null,
       "citation_label": "IBC 2021 §1030.15, p. 352",
-      "score": 0.015873015873015872
+      "score": 0.026742581090407176
     },
     {
-      "id": "01a1aa02-b422-7716-be8e-bc45610d7331",
+      "id": "01a1ac0f-1357-749f-af1e-1a89c9c23dda",
+      "corpus": "ibc-2021",
+      "corpus_label": "IBC 2021",
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
+      "document_title": "2021 International Building Code",
+      "section_id": "1006.2",
+      "heading": "Egress from spaces",
+      "page_start": 308,
+      "page_end": 308,
+      "text": "1006.2 Egress from spaces. Rooms, areas or spaces, includ\u0002ing mezzanines, within a story or basement shall be provided with the number of exits or access to exits in accordance with this section. 1006.2.1 Egress based on occupant load and common path of egress travel distance. Two exits or exit access doorways from any space shall be provided where the design occupant load or the common path of e…",
+      "source_url": null,
+      "citation_label": "IBC 2021 §1006.2, p. 308",
+      "score": 0.023088023088023088
+    },
+    {
+      "id": "01a1ac0f-1351-7447-bd81-241d8b02b705",
+      "corpus": "ibc-2021",
+      "corpus_label": "IBC 2021",
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
+      "document_title": "2021 International Building Code",
+      "section_id": "411.1",
+      "heading": "General",
+      "page_start": 110,
+      "page_end": 110,
+      "text": "411.1 General. Special amusement areas having an occu\u0002pant load of 50 or more shall comply with the requirements for the appropriate Group A occupancy and Sections 411.1 through 411.7. Special amusement areas having an occupant load of less than 50 shall comply with the requirements for a Group B occupancy and Sections 411.1 through 411.7. Exception: Special amusement areas that are without walls…",
+      "source_url": null,
+      "citation_label": "IBC 2021 §411.1, p. 110",
+      "score": 0.022266204849084613
+    },
+    {
+      "id": "01a1ac22-9be3-7228-99f7-3e04660e52d1",
       "corpus": "ma-225cmr22",
       "corpus_label": "225 CMR 22",
-      "document_id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "document_id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "section_id": null,
       "heading": "Front matter",
@@ -166,10 +166,10 @@
       "score": 0.032018442622950824
     },
     {
-      "id": "01a1aa02-b422-7716-be8e-bc4b88dee995",
+      "id": "01a1ac22-9be4-72c2-b79b-155618398884",
       "corpus": "ma-225cmr22",
       "corpus_label": "225 CMR 22",
-      "document_id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "document_id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "section_id": "R401.1",
       "heading": "Scope",
@@ -181,10 +181,10 @@
       "score": 0.03177805800756621
     },
     {
-      "id": "01a1aa02-b422-7716-be8e-bc46394125f4",
+      "id": "01a1ac22-9be4-72c2-b79b-1551344fb723",
       "corpus": "ma-225cmr22",
       "corpus_label": "225 CMR 22",
-      "document_id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "document_id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "section_id": null,
       "heading": "Front matter",
@@ -196,10 +196,10 @@
       "score": 0.031746031746031744
     },
     {
-      "id": "01a1aa02-b422-7716-be8e-bc6c2c25dd00",
+      "id": "01a1ac22-9be4-72c2-b79b-15772462b27a",
       "corpus": "ma-225cmr22",
       "corpus_label": "225 CMR 22",
-      "document_id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "document_id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "section_id": "R503.1.5",
       "heading": "Level 3 Alterations, or Change of Use",
@@ -211,10 +211,10 @@
       "score": 0.0315136476426799
     },
     {
-      "id": "01a1aa02-b422-7716-be8e-bc515630f611",
+      "id": "01a1ac22-9be4-72c2-b79b-155cfda57cfa",
       "corpus": "ma-225cmr22",
       "corpus_label": "225 CMR 22",
-      "document_id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "document_id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "section_id": "R401.2.5",
       "heading": "Additional energy efficiency",
@@ -226,10 +226,25 @@
       "score": 0.03128054740957967
     },
     {
-      "id": "01a1aa03-c74d-77e6-8386-56b18aee99f8",
+      "id": "01a1ac24-12e0-714d-a802-adad77d0faf4",
       "corpus": "boston-zoning",
       "corpus_label": "Boston Zoning Code",
-      "document_id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
+      "document_id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
+      "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
+      "section_id": "EA-8",
+      "heading": "SECTION 8",
+      "page_start": 9,
+      "page_end": 9,
+      "text": "by the city council with the approval of the mayor. The board shall establish rules and regulations for its own procedures not inconsistent with this act any may, from time to time, establish subcommittees as it sees fit. (Acts of 2020, Ch. 365, § 5, 1-14-2021) Any board or officer of the city or any person aggrieved by reason of being refused a permit by any administrative official under the pro…",
+      "source_url": "https://library.municode.com/MA/Boston/codes/Redevelopment_Authority?nodeId=ENABLING_ACTCH665AC1956_S8",
+      "citation_label": "Boston Zoning Code §EA-8, p. 9",
+      "score": 0.032018442622950824
+    },
+    {
+      "id": "01a1ac24-12e0-714d-a802-adafbedab228",
+      "corpus": "boston-zoning",
+      "corpus_label": "Boston Zoning Code",
+      "document_id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
       "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
       "section_id": "EA-8",
       "heading": "SECTION 8",
@@ -241,25 +256,10 @@
       "score": 0.03200204813108039
     },
     {
-      "id": "01a1aa03-c74d-77e6-8386-56afc5a9dc0e",
+      "id": "01a1ac24-12e1-7190-88e6-c67e4105a14d",
       "corpus": "boston-zoning",
       "corpus_label": "Boston Zoning Code",
-      "document_id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
-      "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
-      "section_id": "EA-8",
-      "heading": "SECTION 8",
-      "page_start": 9,
-      "page_end": 9,
-      "text": "by the city council with the approval of the mayor. The board shall establish rules and regulations for its own procedures not inconsistent with this act any may, from time to time, establish subcommittees as it sees fit. (Acts of 2020, Ch. 365, § 5, 1-14-2021) Any board or officer of the city or any person aggrieved by reason of being refused a permit by any administrative official under the pro…",
-      "source_url": "https://library.municode.com/MA/Boston/codes/Redevelopment_Authority?nodeId=ENABLING_ACTCH665AC1956_S8",
-      "citation_label": "Boston Zoning Code §EA-8, p. 9",
-      "score": 0.031754032258064516
-    },
-    {
-      "id": "01a1aa03-c74e-70d4-8719-c73b8b026f6a",
-      "corpus": "boston-zoning",
-      "corpus_label": "Boston Zoning Code",
-      "document_id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
+      "document_id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
       "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
       "section_id": "6A-2",
       "heading": "Section 6A-2. Procedure for Appeal.",
@@ -271,10 +271,10 @@
       "score": 0.031024531024531024
     },
     {
-      "id": "01a1aa03-c74d-77e6-8386-56b03ff0ac58",
+      "id": "01a1ac24-12e0-714d-a802-adae258cff8a",
       "corpus": "boston-zoning",
       "corpus_label": "Boston Zoning Code",
-      "document_id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
+      "document_id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
       "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
       "section_id": "EA-8",
       "heading": "SECTION 8",
@@ -286,10 +286,10 @@
       "score": 0.031009615384615385
     },
     {
-      "id": "01a1aa03-c74e-70d4-8719-c72cf67a3013",
+      "id": "01a1ac24-12e1-7190-88e6-c66fa637af31",
       "corpus": "boston-zoning",
       "corpus_label": "Boston Zoning Code",
-      "document_id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
+      "document_id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
       "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
       "section_id": "5-2",
       "heading": "Section 5-2. Procedure for Appeal.",
@@ -303,7 +303,7 @@
   ],
   "pages": [
     {
-      "document_id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
       "document_title": "2021 International Residential Code",
       "corpus": "irc-2021",
       "page_number": 100,
@@ -313,7 +313,7 @@
       "text": "BUILDING PLANNING\n2021 INTERNATIONAL RESIDENTIAL CODE®\nR304.3 Height effect on room area. Portions of a room\nwith a sloping ceiling measuring less than 5 feet (1524 mm)\nor a furred ceiling measuring less than 7 feet (2134 mm)\nfrom the finished floor to the finished ceiling shall not be\nconsidered as contributing to the minimum required habit\u0002able area for that room.\nSECTION R305\nCEILING HEIGHT\nR3…"
     },
     {
-      "document_id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
       "document_title": "2021 International Residential Code",
       "corpus": "irc-2021",
       "page_number": 1020,
@@ -323,7 +323,7 @@
       "text": "2021 INTERNATIONAL RESIDENTIAL CODE®\nAPPENDIX AQ\nTINY HOUSES\nThe provisions contained in this appendix are not mandatory unless specifically referenced in the adopting ordinance.\nUser note:\nAbout this appendix: Appendix AQ relaxes various requirements in the body of the code as they apply to houses that are 400 square feet\nin area or less. Attention is specifically paid to features such as compac…"
     },
     {
-      "document_id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
       "document_title": "2021 International Residential Code",
       "corpus": "irc-2021",
       "page_number": 98,
@@ -333,7 +333,17 @@
       "text": "BUILDING PLANNING\n2021 INTERNATIONAL RESIDENTIAL CODE®\nintended for use to demonstrate its ability to remain in\nplace and to retard the spread of fire and hot gases.\nR302.11.2 Fireblocking integrity. The integrity of fire\u0002blocks shall be maintained.\nR302.12 Draftstopping. In combustible construction where\nthere is usable space both above and below the concealed\nspace of a floor-ceiling assembly,…"
     },
     {
-      "document_id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
+      "document_id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
+      "document_title": "2021 International Residential Code",
+      "corpus": "irc-2021",
+      "page_number": 982,
+      "page_count": 1109,
+      "label": null,
+      "source_url": null,
+      "text": " APPENDIX AJ—EXISTING BUILDINGS AND STRUCTURES\n2021 INTERNATIONAL RESIDENTIAL CODE®\nAJ110.1.2 Handrails. Every required exit stairway that\nhas four or more risers, is part of the means of egress for\nany work area, and is not provided with not fewer than\none handrail, or in which the existing handrails are\njudged to be in danger of collapsing, shall be provided\nwith handrails designed and installe…"
+    },
+    {
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
       "document_title": "2021 International Building Code",
       "corpus": "ibc-2021",
       "page_number": 306,
@@ -343,17 +353,7 @@
       "text": "MEANS OF EGRESS\n2021 INTERNATIONAL BUILDING CODE®\n1004.3 Multiple function occupant load. Where an area\nunder consideration contains multiple functions having\ndifferent occupant load factors, the design occupant load for\nsuch area shall be based on the floor area of each function\ncalculated independently.\n1004.4 Multiple occupancies. Where a building contains\ntwo or more occupancies, the means of…"
     },
     {
-      "document_id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
-      "document_title": "2021 International Building Code",
-      "corpus": "ibc-2021",
-      "page_number": 371,
-      "page_count": 833,
-      "label": null,
-      "source_url": null,
-      "text": " ACCESSIBILITY\n2021 INTERNATIONAL BUILDING CODE®\n1111.2 Facilities serving Group R-2, R-3 and R-4 occu\u0002pancies. Recreational facilities that serve Group R-2, R-3\nand Group R-4 occupancies shall comply with Sections\n1111.2.1 through 1111.2.3, as applicable.\n1111.2.1 Facilities serving Accessible units. In Group\nR-2 and R-4 occupancies where recreational facilities\nserve Accessible units, every rec…"
-    },
-    {
-      "document_id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
       "document_title": "2021 International Building Code",
       "corpus": "ibc-2021",
       "page_number": 352,
@@ -363,7 +363,27 @@
       "text": "MEANS OF EGRESS\n2021 INTERNATIONAL BUILDING CODE®\n1030.15 Seat stability. In a building, room or space used for\nassembly purposes, the seats shall be securely fastened to the\nfloor.\nExceptions:\n1. In a building, room or space used for assembly\npurposes or portions thereof without ramped or\ntiered floors for seating and with 200 or fewer\nseats, the seats shall not be required to be fastened\nto the…"
     },
     {
-      "document_id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
+      "document_title": "2021 International Building Code",
+      "corpus": "ibc-2021",
+      "page_number": 308,
+      "page_count": 833,
+      "label": null,
+      "source_url": null,
+      "text": "MEANS OF EGRESS\n2021 INTERNATIONAL BUILDING CODE®\nstairways where the entire path for means of\negress from the seating to the exit discharge is\nopen to the outdoors.\n1005.4 Continuity. The minimum width or required capac\u0002ity of the means of egress required from any story of a\nbuilding shall not be reduced along the path of egress travel\nuntil arrival at the public way.\n1005.5 Distribution of mini…"
+    },
+    {
+      "document_id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
+      "document_title": "2021 International Building Code",
+      "corpus": "ibc-2021",
+      "page_number": 110,
+      "page_count": 833,
+      "label": null,
+      "source_url": null,
+      "text": "SPECIAL DETAILED REQUIREMENTS BASED ON OCCUPANCY AND USE\n2021 INTERNATIONAL BUILDING CODE®\ncompartments appurtenant to the stage shall be separated\nfrom each other by not less than 1-hour fire barriers\nconstructed in accordance with Section 707 or horizontal\nassemblies constructed in accordance with Section 711,\nor both.\n410.5 Means of egress. Except as modified or as provided\nfor in this section…"
+    },
+    {
+      "document_id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "corpus": "ma-225cmr22",
       "page_number": 1,
@@ -373,7 +393,7 @@
       "text": "225 CMR 22: MASSACHUSETTS RESIDENTIAL STRETCH ENERGY CODE \nAND MUNICIPAL OPT-IN SPECIALIZED CODE 2023\n1 | P a g e\nMassachusetts Stretch Code and Specialized Code for Low-Rise Residential \n(Note: please see 225 CMR 23 for Commercial, Multi-family and all other construction) \nThe Massachusetts Stretch energy code (Stretch Code) first became available for municipal \nadoption in 2009 as Appendix 110.…"
     },
     {
-      "document_id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "document_id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "corpus": "ma-225cmr22",
       "page_number": 4,
@@ -383,7 +403,7 @@
       "text": "225 CMR 22: MASSACHUSETTS RESIDENTIAL STRETCH ENERGY CODE \nAND MUNICIPAL OPT-IN SPECIALIZED CODE 2023\n4 | P a g e\nSECTION R401 GENERAL\nR401 Replace Section R401.1 and R401.2 as follows:\nR401.1 Scope. This chapter applies to residential buildings. Municipalities which have adopted \nthe Stretch Energy Code shall use the energy efficiency requirements of this chapter, or Chapter \n51 where applicable…"
     },
     {
-      "document_id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "document_id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "corpus": "ma-225cmr22",
       "page_number": 14,
@@ -393,7 +413,7 @@
       "text": "225 CMR 22: MASSACHUSETTS RESIDENTIAL STRETCH ENERGY CODE \nAND MUNICIPAL OPT-IN SPECIALIZED CODE 2023\n14 | P a g e\nAppendix RB revise the Appendix RB title as follows:\nAppendix RB: Solar-ready Provisions – Detached One- and \nTwo-family Dwellings, Low-rise Residential buildings and \nTownhouses (Adopted as amended)\nRB101.1 Replace Section RB101.1 as follows:\nRB101.1 General. These provisions shall…"
     },
     {
-      "document_id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
+      "document_id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
       "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
       "corpus": "boston-zoning",
       "page_number": 9,
@@ -403,7 +423,7 @@
       "text": "(as amended by St. 1966, c. 193, s. 2; St. 1972, c. 802, s. 66; St. 1973, c. 296, s. 4; and St. 1994, c. 461, s. 2). There is hereby established in the city of Boston a board to be called the board of appeal, and to consist of seven members and seven alternate members appointed by the mayor and confirmed by the city council in the following manner: one member and one alternate member from four ca…"
     },
     {
-      "document_id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
+      "document_id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
       "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
       "corpus": "boston-zoning",
       "page_number": 61,
@@ -413,7 +433,7 @@
       "text": "Each appeal for an exception shall be filed in quadruplicate with the Building Commissioner, who shall retain one copy for his files and transmit the other copies as follows: one to the Board of Appeal, one to the Boston Redevelopment Authority, and the other to the Zoning Commission. Said Authority shall, within thirty days after the date of such transmittal, file with the Board of Appeal a repo…"
     },
     {
-      "document_id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
+      "document_id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
       "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
       "corpus": "boston-zoning",
       "page_number": 48,
@@ -425,44 +445,44 @@
   ],
   "documents": [
     {
-      "id": "01a1aa02-6567-77c0-ba8b-50ecd21d1d9a",
+      "id": "01a1ac22-4bfa-7420-880a-f640e472e6e7",
       "corpus": "irc-2021",
       "title": "2021 International Residential Code",
       "edition": "2021",
       "sha256": "705703b7a079276761767533852bd3bb0a2176e18bb26e5f2aa59d76d62734d8",
       "page_count": 1109,
-      "passage_count": 5260,
-      "ingested_at": "2026-11-05T04:40:46.203665Z"
+      "passage_count": 5697,
+      "ingested_at": "2026-11-05T14:34:51.295287Z"
     },
     {
-      "id": "01a1a9f1-b195-7215-bec2-fb97f6b07a34",
+      "id": "01a1ac0f-115c-752c-93e5-6fccb493a869",
       "corpus": "ibc-2021",
       "title": "2021 International Building Code",
       "edition": "2021",
       "sha256": "63c5e9a89e0137e75521cc0133405142cdc513093ed542fc25a5420650a543bf",
       "page_count": 833,
-      "passage_count": 4991,
-      "ingested_at": "2026-11-05T04:22:31.583278Z"
+      "passage_count": 5222,
+      "ingested_at": "2026-11-05T14:13:51.087595Z"
     },
     {
-      "id": "01a1aa02-b41c-7353-919d-ec0370006184",
+      "id": "01a1ac22-9bd3-74cc-b466-e5757da4247e",
       "corpus": "ma-225cmr22",
       "title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
       "edition": "2023",
       "sha256": "2786cee5ef51b6c6f68983555f5d234c0b8c27f126fa742820ce2e933984f244",
       "page_count": 21,
       "passage_count": 49,
-      "ingested_at": "2026-11-05T04:41:06.334227Z"
+      "ingested_at": "2026-11-05T14:35:11.703278Z"
     },
     {
-      "id": "01a1aa03-c72c-7701-8cb3-3dac4e29e4b5",
+      "id": "01a1ac24-1163-7483-8910-d894fbe6f55a",
       "corpus": "boston-zoning",
       "title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
       "edition": "Text Amd. No. 503, effective 2026-09-14",
       "sha256": "0d02f562eb0e6147582b39d6bc91614eb5126c093cd77b2a2b87f7f112c9a47f",
       "page_count": 323,
       "passage_count": 492,
-      "ingested_at": "2026-11-05T04:42:16.750314Z"
+      "ingested_at": "2026-11-05T14:36:47.368146Z"
     }
   ],
   "users": [
@@ -495,7 +515,7 @@
       "edition": "2021",
       "status": "ready",
       "document_count": 1,
-      "passage_count": 4991
+      "passage_count": 5222
     },
     {
       "id": "irc-2021",
@@ -504,7 +524,7 @@
       "edition": "2021",
       "status": "ready",
       "document_count": 1,
-      "passage_count": 5260
+      "passage_count": 5697
     },
     {
       "id": "ma-225cmr22",
@@ -527,7 +547,7 @@
   ],
   "ingestion_runs": [
     {
-      "id": "01a1aa03-ccf1-736d-b0fa-a19d63d0421b",
+      "id": "01a1ac24-165d-711f-9734-b71dd4280ab7",
       "source_key": "boston-zoning-municode-20261008",
       "corpus": "boston-zoning",
       "document_title": "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)",
@@ -587,13 +607,13 @@
         "ART39NOSTECDEAR_MISCELLANEOUS_PROVISIONS"
       ],
       "passage_count": 492,
-      "started_at": "2026-11-05T04:42:18.225644Z",
-      "finished_at": "2026-11-05T04:42:18.224412Z",
-      "duration_seconds": -0.001232,
+      "started_at": "2026-11-05T14:35:11.874960Z",
+      "finished_at": "2026-11-05T14:36:48.602112Z",
+      "duration_seconds": 96.727152,
       "error": null
     },
     {
-      "id": "01a1a9f2-0269-7402-8d1f-d8380026086e",
+      "id": "01a1ac0f-3764-708c-bc52-8d85ac23686d",
       "source_key": "ibc-2021",
       "corpus": "ibc-2021",
       "document_title": "2021 International Building Code",
@@ -602,14 +622,14 @@
         1
       ],
       "skipped_nodes": [],
-      "passage_count": 4991,
-      "started_at": "2026-11-05T04:22:52.265244Z",
-      "finished_at": "2026-11-05T04:22:52.249425Z",
-      "duration_seconds": -0.015819,
+      "passage_count": 5222,
+      "started_at": "2026-11-05T13:57:03.452704Z",
+      "finished_at": "2026-11-05T14:14:00.787315Z",
+      "duration_seconds": 1017.334611,
       "error": null
     },
     {
-      "id": "01a1aa02-99c1-721f-9d8f-33741f451607",
+      "id": "01a1ac22-79da-75bb-bda1-9fb86e5b9b62",
       "source_key": "irc-2021",
       "corpus": "irc-2021",
       "document_title": "2021 International Residential Code",
@@ -618,14 +638,14 @@
         1
       ],
       "skipped_nodes": [],
-      "passage_count": 5260,
-      "started_at": "2026-11-05T04:40:59.585805Z",
-      "finished_at": "2026-11-05T04:40:59.582204Z",
-      "duration_seconds": -0.003601,
+      "passage_count": 5697,
+      "started_at": "2026-11-05T14:14:01.543443Z",
+      "finished_at": "2026-11-05T14:35:02.996464Z",
+      "duration_seconds": 1261.453021,
       "error": null
     },
     {
-      "id": "01a1aa02-b4c3-724c-ba55-3782435eb3d1",
+      "id": "01a1ac22-9c6b-759c-af7b-f5b3e4c16e60",
       "source_key": "ma-225cmr22-2023",
       "corpus": "ma-225cmr22",
       "document_title": "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023",
@@ -633,9 +653,9 @@
       "empty_pages": [],
       "skipped_nodes": [],
       "passage_count": 49,
-      "started_at": "2026-11-05T04:41:06.499805Z",
-      "finished_at": "2026-11-05T04:41:06.498770Z",
-      "duration_seconds": -0.001035,
+      "started_at": "2026-11-05T14:35:03.099233Z",
+      "finished_at": "2026-11-05T14:35:11.849775Z",
+      "duration_seconds": 8.750542,
       "error": null
     }
   ]

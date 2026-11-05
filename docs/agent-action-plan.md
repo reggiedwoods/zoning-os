@@ -8,7 +8,7 @@
 | **Branch ID** | a1c4e7 |
 | **Run ID** | aap-a1c4e7-20261104T220831EST |
 | **Prepared** | 2026-11-04T22:08:31-05:00 EST |
-| **Revised** | 2026-11-04T22:31:47-05:00 EST, applying the user's review: unit gates at 70%, pgvector confirmed, ICC excerpts approved, LangGraph, LangChain and in-app web search as future milestones in the spec, Boston zoning from the Municode CSV export, the Medford PDF excluded, and the IRC text layer checked. Revised again at 2026-11-04T22:37:41-05:00 EST: the user accepted the CSV for now despite the Municode terms (DEC-16) |
+| **Revised** | 2026-11-04T22:31:47-05:00 EST, applying the user's review: unit gates at 70%, pgvector confirmed, ICC excerpts approved, LangGraph, LangChain and in-app web search as future milestones in the spec, Boston zoning from the Municode CSV export, the Medford PDF excluded, and the IRC text layer checked. Revised again at 2026-11-04T22:37:41-05:00 EST: the user accepted the CSV for now despite the Municode terms (DEC-16). Revised at 2026-11-04T22:42:28-05:00 EST: Postgres 17 confirmed (DEC-17), and the Boston CSV used as it is (DEC-18) |
 
 ## Contents
 
@@ -407,7 +407,7 @@ No YAML, HTML or CSV parsing library is added (DEC-2, D-8). No LangGraph or Lang
 | Cloud Run simulation, with reference Knative manifests | Changes to `~/r/atlas-interview-starter` |
 | Sonar, Ruff, mypy, ESLint, Prettier, audits, all test tiers | Feature flags (DEC-1) |
 | "Future milestones" in the spec for LangGraph and LangChain multi-agent work and in-app web search (SI-42, SI-47) | Building any LangGraph or LangChain code or web search (SI-20, SI-42, SI-47) |
-| Not applicable | Boston Zoning Code articles missing from the export (Articles 10, 35 and 40 onward) and its 6 truncated rows (OQ-4) |
+| Not applicable | Boston Zoning Code articles missing from the export (Articles 10, 35 and 40 onward) and its 6 truncated rows (DEC-18) |
 
 ### Differences from the prompt
 
@@ -425,7 +425,7 @@ No YAML, HTML or CSV parsing library is added (DEC-2, D-8). No LangGraph or Lang
 | `GET /passages/{id}` router file `routers/passages.py` | Added as a separate file | The prompt's source layout lists routers without `passages`, but its INTERFACES table has the route | DEC-5 |
 | `.secrets/anthropic_api_key` file source for compose secrets, gitignored | Added | Compose `secrets:` needs a file | DEC-6 |
 | `web/src/utils/` instead of `web/src/lib/` | Changed | The root `.gitignore` ignores `lib/` (C-3) | DEC-7 |
-| Postgres 17 instead of Atlas's held-back 16 | Kept as the prompt says | The prompt chooses 17 and Atlas's hold reason doesn't apply | OQ-2 |
+| Postgres 17 instead of Atlas's held-back 16 | Kept as the prompt says | The prompt chooses 17 and Atlas's hold reason doesn't apply | DEC-17 |
 
 ### Preservation requirements
 
@@ -520,7 +520,7 @@ The custom rules are Atlas's project rules (the user named Atlas as the rule sou
 | CR-13 | Styling: CSS modules only, `style` banned (Atlas) | No inline styles under the CSP | Applied | `react/forbid-dom-props` |
 | CR-14 | Free text is length-limited and stored as plain text (Atlas) | Abuse and XSS | Applied | BR-6, React escaping |
 | CR-15 | Client IP logged only on 401 and 429 (Atlas, `SECURITY.md` deviation) | Minimal personal data | Applied | `logging_config.py`, `test_ip_logged_only_on_401_429` |
-| CR-16 | Held back: ESLint 9, TypeScript 6, Postgres 16 (Atlas) | Avoid breaking upgrades | Applied for ESLint and TypeScript. Not applied for Postgres 16. | It conflicts with a prompt directive (Postgres 17), and the hold's reason (existing data) doesn't exist here. OQ-2. |
+| CR-16 | Held back: ESLint 9, TypeScript 6, Postgres 16 (Atlas) | Avoid breaking upgrades | Applied for ESLint and TypeScript. Not applied for Postgres 16. | It conflicts with a prompt directive (Postgres 17), and the hold's reason (existing data) doesn't exist here. DEC-17. |
 | CR-17 | Out of scope for now: cloud deployment and CI (Atlas) | Keep it local | Applied | Cloud Run is simulated locally only, and there's no CI |
 | CR-18 | Known-gaps list (Atlas) | New code meets the rules | Applied | See "Known gaps that affect this work" |
 
@@ -678,14 +678,13 @@ Commit after each step, pushing to `claude/code-rag-mvp-a1c4e7`.
 | DEC-13 | Exclude the Medford ZBA rules PDF | Exclude, separate `medford-zba` corpus | User, 2026-11-04 (SI-45) | It isn't Boston law |
 | DEC-14 | `ma-225cmr22` label is "MA Residential Stretch and Specialized Energy Code, 225 CMR 22 amendments (2023)" | Prompt wording without "Stretch", the PDF title | Plan. It conflicts with SI-5's "rather than 'Stretch Code'". | SI-5 rested on the prompt's guess that the file wasn't the Stretch Code. The PDF's own title shows that it is. The label still says "225 CMR 22 amendments", and the corpus does not include the base 2021 IECC. To restore SI-5 exactly, use "MA Energy Code, 225 CMR 22 amendments". |
 | DEC-16 | Use the Municode CSV export despite CivicPlus TOU §8 | Use it now, get consent first, source the text from the City | User, 2026-11-04 ("use the csv it is fine for now") | User direction. Revisit before any wider rollout, and replace it with City-sourced text if consent isn't obtained. |
+| DEC-17 | Postgres 17 (`pgvector/pgvector:pg17`) | Atlas's held-back 16, or 17 | User, 2026-11-04 ("use postgres 17") | Atlas's hold protects existing data, and this repo has none. Cloud SQL supports 17. CR-16 is not applied for Postgres only. |
+| DEC-18 | Ingest the Boston CSV as it is, gaps included | Wait for a fuller export, ingest now | User, 2026-11-04 ("use whatever information we have for now") | Articles 1 to 39 are loaded. Skipped and truncated rows are recorded on the ingestion run and documented in the README and spec, and questions they would answer return `insufficient_evidence`. A fuller export later is a re-ingest, with no code change. |
 | DEC-15 | LangGraph, LangChain and in-app web search as documented future milestones only | Build now, document only | User, 2026-11-04 (SI-42, SI-47) | The spec lists FM-1 to FM-5: FM-1 a LangGraph state graph that wraps `RetrievalService` and the `Generator` protocol as nodes, FM-2 a per-corpus router agent, FM-3 a citation-verifier agent re-checking BR-1 and BR-3, FM-4 multi-turn chat with conversation memory, and FM-5 web search inside the app (SI-47). FM-5 would use the Anthropic server-side web search tool, limited by `allowed_domains` to official sources such as `mass.gov` and `boston.gov`. Web results would be labelled and cited apart from the indexed codes, and BR-1 would be extended so a web citation can never stand in for a code citation. Sites whose terms forbid this use, such as Municode under DEC-12, would be excluded. Each names the seam it plugs into and the tests it would need, and all keep BR-1 to BR-10. |
 
 ### Open questions
 
-| ID | Question | Assumption used | Sections affected |
-| --- | --- | --- | --- |
-| OQ-2 | Postgres 17, as the prompt says, departs from Atlas's "held back" Postgres 16 rule (CR-16). Confirm 17? | Postgres 17. The hold's reason (existing data) doesn't apply to a new repo, and Cloud SQL supports 17. | 3, 5, 8 |
-| OQ-4 | The CSV covers Articles 1 to 39 only (no 10, 35 or 40 onward, which includes the neighborhood districts and Article 80), and 6 rows are truncated, including Section 2-1 and Tables A and B. Will you provide a fuller export, or the truncated sections from the `.xlsx` or another source? | Ingest what the CSV has, and record the gaps in the spec and on the admin screen | 2, 4, 6, 13 |
+None. All questions were answered by the user on 2026-11-04 (DEC-9 to DEC-18).
 
 ## 13. Risks
 
@@ -693,7 +692,7 @@ Commit after each step, pushing to `claude/code-rag-mvp-a1c4e7`.
 | --- | --- | --- | --- |
 | The IRC or IBC is partly scanned, with no text layer | Low, because every page except each cover was checked on 2026-11-04 | High: answers miss sections | `empty_pages` reported on the admin screen. OCR becomes a follow-up. |
 | Section regexes miss headings in the PDF layout | Medium | Medium: wrong `section_id` | Parametrized chunker tests on synthetic PDFs, plus a manual spot check of 10 sections per corpus recorded in the spec |
-| The Boston export is incomplete: Articles 1 to 39 only, plus 6 truncated rows | Certain | Medium: neighborhood-district and Article 80 questions return `insufficient_evidence` | OQ-4, skipped-node reporting, and the gaps documented in the README and spec |
+| The Boston export is incomplete: Articles 1 to 39 only, plus 6 truncated rows | Certain | Medium: neighborhood-district and Article 80 questions return `insufficient_evidence` | DEC-18, skipped-node reporting, and the gaps documented in the README and spec |
 | Using the Municode export breaches the CivicPlus terms | Medium | High: legal and contractual exposure | Accepted by the user for now (DEC-16). Keep the export out of git, and replace it with City-sourced text if consent isn't available. |
 | Anthropic SDK citation field names differ from expectations | Medium | Medium | SI-10, mypy strict against the SDK types |
 | Ingest time exceeds 30 minutes on CPU | Medium | Low | Batch size 64. Measure and record it. The prompt's target is a goal, measured rather than gated. |
@@ -714,7 +713,7 @@ Commit after each step, pushing to `claude/code-rag-mvp-a1c4e7`.
 8. AC-8: `git ls-files data/source .env .secrets` prints nothing, and no file under 1 MB in the repo contains more than 400 characters of IBC or IRC text outside `web/src/mocks/fixtures.json`.
 9. AC-9: every directive SI-1 to SI-47 in section 7 has its proof passing or recorded, and each superseded directive names what replaced it.
 10. AC-10: both Ruff levels report 0 findings on all Python files, which is `make lint` with the target set equal to the configuration.
-11. AC-11: every custom rule in section 8 is met as its status says. OQ-2 and OQ-4 are answered, or their assumptions are accepted in the PR review.
+11. AC-11: every custom rule in section 8 is met as its status says. DEC-17 and DEC-18 are applied as recorded.
 12. AC-12: the mutation check results for BR-1, BR-5, BR-9 and BR-10 are recorded in `docs/technical-specification.md`.
 13. AC-13: `README.md`, `codebase_rules.md`, `SECURITY.md` and `docs/technical-specification.md` exist with the required sections. The spec records the measured ingestion time and `/search` p95, the Boston export's gaps, and Future milestones FM-1 to FM-5.
 15. AC-15: `GET /api/v1/corpora` lists no document from `ZONING BOA RULES REGS Amended.pdf`. A Boston citation's link opens its `library.municode.com` node URL.

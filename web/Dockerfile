@@ -20,7 +20,7 @@ RUN npm run build && node scripts/render-nginx.mjs > /tmp/default.conf.template
 
 # Runtime: static files behind nginx, as a Cloud Run service would serve them.
 # nginxinc/nginx-unprivileged:1.29-alpine
-FROM nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6 AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e AS runtime
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /tmp/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html

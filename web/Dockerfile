@@ -1,5 +1,5 @@
 # node:26-slim (the same pin as atlas-interview-starter)
-FROM node:26-slim@sha256:e4db4c914bf8ad241bd24804fc25d272d89bad97e68cdc8a1414862790a02c39 AS deps
+FROM node:26-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS deps
 WORKDIR /app
 RUN chown node:node /app
 USER node

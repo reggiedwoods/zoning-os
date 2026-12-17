@@ -1,0 +1,19 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: zoning-os-migrate
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/cloudsql-instances: ${PROJECT_ID}:${REGION}:zoning-os
+    spec:
+      template:
+        spec:
+          maxRetries: 0
+          containers:
+            - image: ${REGION}-docker.pkg.dev/${PROJECT_ID}/zoning-os/api:${IMAGE_TAG}
+              command: ["sh", "-c", "alembic upgrade head && python -m app.seed"]
+              env:
+                - { name: APP_ENV, value: cloudrun-local }
+                - { name: POSTGRES_HOST, value: /cloudsql/${PROJECT_ID}:${REGION}:zoning-os }

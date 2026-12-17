@@ -1,0 +1,40 @@
+# The one manifest of what gets ingested. make sources copies each file from
+# SOURCE_PDF_DIR into data/source/ (git-ignored) and checks its sha256.
+# Left out on purpose: "IECC:MA Stretch Code Compliance Report.pdf" (one project's
+# report, not code text) and "ZONING BOA RULES REGS Amended.pdf" (Medford, not Boston).
+
+[[sources]]
+corpus = "ibc-2021"
+source_key = "ibc-2021"
+title = "2021 International Building Code"
+edition = "2021"
+file = "2021_International_Building_Code.pdf"
+format = "pdf"
+sha256 = "63c5e9a89e0137e75521cc0133405142cdc513093ed542fc25a5420650a543bf"
+
+[[sources]]
+corpus = "irc-2021"
+source_key = "irc-2021"
+title = "2021 International Residential Code"
+edition = "2021"
+file = "2021_International_Residential_Code.pdf"
+format = "pdf"
+sha256 = "705703b7a079276761767533852bd3bb0a2176e18bb26e5f2aa59d76d62734d8"
+
+[[sources]]
+corpus = "ma-225cmr22"
+source_key = "ma-225cmr22-2023"
+title = "225 CMR 22: Massachusetts Residential Stretch Energy Code and Municipal Opt-in Specialized Code 2023"
+edition = "2023"
+file = "225 CMR 22 MA Residential low-rise Front end amend Clean 12-8-22.pdf"
+format = "pdf"
+sha256 = "2786cee5ef51b6c6f68983555f5d234c0b8c27f126fa742820ce2e933984f244"
+
+[[sources]]
+corpus = "boston-zoning"
+source_key = "boston-zoning-municode-20261008"
+title = "Boston Zoning Code (Municode export of 2026-10-08, Articles 1 to 39)"
+edition = "Text Amd. No. 503, effective 2026-09-14"
+file = "BostonMARedevelopmentAuthorityEXPORT20261008.csv"
+format = "municode_csv"
+sha256 = "0d02f562eb0e6147582b39d6bc91614eb5126c093cd77b2a2b87f7f112c9a47f"

@@ -1,0 +1,33 @@
+# The synthetic corpus for API and end-to-end tests (scripts/make_test_pdfs.py).
+
+[[sources]]
+corpus = "irc-2021"
+source_key = "test-irc"
+title = "Sample Residential Code"
+edition = "test"
+file = "sample-irc.pdf"
+format = "pdf"
+
+[[sources]]
+corpus = "ibc-2021"
+source_key = "test-ibc"
+title = "Sample Building Code"
+edition = "test"
+file = "sample-ibc.pdf"
+format = "pdf"
+
+[[sources]]
+corpus = "ma-225cmr22"
+source_key = "test-225cmr22"
+title = "Sample Energy Code"
+edition = "test"
+file = "sample-225cmr22.pdf"
+format = "pdf"
+
+[[sources]]
+corpus = "boston-zoning"
+source_key = "test-boston"
+title = "Sample Boston Zoning Export"
+edition = "test"
+file = "sample-boston.csv"
+format = "municode_csv"

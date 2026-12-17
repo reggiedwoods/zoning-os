@@ -1,0 +1,15 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: zoning-os-web
+spec:
+  template:
+    spec:
+      containers:
+        - image: ${REGION}-docker.pkg.dev/${PROJECT_ID}/zoning-os/web:${IMAGE_TAG}
+          ports:
+            - containerPort: 8080
+          resources:
+            limits: { cpu: "0.5", memory: 256Mi }
+          env:
+            - { name: API_URL, value: "https://zoning-os-api-${PROJECT_ID}.${REGION}.run.app" }

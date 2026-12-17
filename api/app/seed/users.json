@@ -1,0 +1,22 @@
+[
+  {
+    "id": "01a1a9dd-629a-7079-93ce-71082deab73c",
+    "name": "Alex Admin",
+    "role": "admin"
+  },
+  {
+    "id": "01a1a9dd-629a-7079-93ce-7109f94150b3",
+    "name": "Dana Employee",
+    "role": "employee"
+  },
+  {
+    "id": "01a1a9dd-629a-7079-93ce-710aadc7369b",
+    "name": "Luis Ortiz",
+    "role": "employee"
+  },
+  {
+    "id": "01a1a9dd-629a-7079-93ce-710b02ecfa08",
+    "name": "Mei Chen",
+    "role": "employee"
+  }
+]

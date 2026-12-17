@@ -1,0 +1,39 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: zoning-os-api
+  annotations:
+    run.googleapis.com/ingress: internal
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/cloudsql-instances: ${PROJECT_ID}:${REGION}:zoning-os
+        autoscaling.knative.dev/maxScale: "4"
+    spec:
+      containerConcurrency: 40
+      timeoutSeconds: 120
+      containers:
+        - image: ${REGION}-docker.pkg.dev/${PROJECT_ID}/zoning-os/api:${IMAGE_TAG}
+          ports:
+            - containerPort: 8080
+          resources:
+            limits: { cpu: "1", memory: 2Gi }
+          env:
+            - { name: APP_ENV, value: cloudrun-local }
+            - { name: POSTGRES_HOST, value: /cloudsql/${PROJECT_ID}:${REGION}:zoning-os }
+            - { name: POSTGRES_DB, value: zoning_os }
+            - { name: POSTGRES_USER, value: zoning_os }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: postgres-password, key: latest } }
+          volumeMounts:
+            - { name: secrets, mountPath: /run/secrets, readOnly: true }
+          startupProbe:
+            httpGet: { path: /api/v1/health, port: 8080 }
+            periodSeconds: 5
+            failureThreshold: 24
+      volumes:
+        - name: secrets
+          secret:
+            secretName: anthropic-api-key
+            items: [{ key: latest, path: anthropic_api_key }]

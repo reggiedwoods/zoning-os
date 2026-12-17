@@ -1,0 +1,21 @@
+# Overrides for make test-e2e: its own project and database, the synthetic corpus,
+# and no published ports, so it can run beside the development stack.
+services:
+  db:
+    ports: !reset []
+  api:
+    ports: !reset []
+    environment:
+      GENERATOR: fake
+  web:
+    ports: !reset []
+  ingest:
+    profiles: !reset []
+    command:
+      - python
+      - -m
+      - app.ingest
+      - --manifest
+      - /app/tests/fixtures/sources.toml
+      - --source-dir
+      - /app/tests/fixtures/pdfs

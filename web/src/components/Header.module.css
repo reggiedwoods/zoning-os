@@ -1,0 +1,31 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #d0d5dd;
+  background: #fff;
+}
+.brand {
+  font-weight: 700;
+}
+.nav {
+  display: flex;
+  gap: 1rem;
+}
+.nav a {
+  color: #344054;
+  text-decoration: none;
+}
+.nav a[aria-current="page"] {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.banner {
+  background: #fffaeb;
+  color: #7a2e0e;
+  padding: 0.4rem 1.5rem;
+  font-size: 0.85rem;
+}

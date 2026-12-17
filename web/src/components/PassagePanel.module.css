@@ -1,0 +1,17 @@
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(32rem, 100%);
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid #d0d5dd;
+  padding: 1.25rem;
+  box-shadow: -4px 0 16px rgb(16 24 40 / 10%);
+}
+.actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}

@@ -35,7 +35,7 @@
     "eslint-plugin-react-hooks": "^7",
     "eslint-plugin-security": "^4.2.1",
     "globals": "^17",
-    "jsdom": "^30",
+    "jsdom": "^31",
     "msw": "^3.0.3",
     "prettier": "^3",
     "typescript": "^6.0.3",
